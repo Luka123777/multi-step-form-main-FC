@@ -1,0 +1,205 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+@mixin ubuntu($weight: 400, $fontSize: 15px) {
+  font-family: "Ubuntu", sans-serif;
+  font-weight: $weight;
+  font-style: normal;
+  font-size: $fontSize;
+}
+
+$Blue_950: hsl(213, 96%, 18%);
+$Purple_600: hsl(243, 100%, 62%);
+$Blue_300: hsl(228, 100%, 84%);
+$Blue_200: hsl(206, 94%, 87%);
+$Red_500: hsl(354, 84%, 57%);
+
+$Grey_500: hsl(231, 11%, 63%);
+$Purple_200: hsl(229, 24%, 87%);
+$Blue_100: hsl(218, 100%, 97%);
+$Blue_50: hsl(231, 100%, 99%);
+
+html{
+    body{
+        #root{
+            .content{
+                .form_content{
+                    .form-container{
+                        .your_info_content{
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: space-between; 
+                            height: 580px;
+                            padding: 40px;
+
+                            .presentation{
+                                width: 95%;
+
+                                .title{
+                                    @include ubuntu(700, 40px);
+                                    color: $Blue_950;
+                                    margin: 0
+                                }
+                                .description{
+                                    @include ubuntu(400, 18px);
+                                    opacity: 0.4;
+                                }
+                            }
+                            form{
+                                display: flex;
+                                flex-direction: column;
+                                gap: 20px;
+
+                                .form_input{
+                                    .inputInfo_group{
+                                        width: 95%;
+                                        margin-bottom: 5px;
+                                        display: flex;
+                                        justify-content: space-between;
+
+                                        .input_title{
+                                            @include ubuntu(400, 16px);
+                                            color: $Blue_950;
+                                        }
+                                        .input_error{
+                                            @include ubuntu(500, 16px);
+                                            color: $Red_500;
+                                        }
+                                    }
+                                    .input{
+                                        width: 95%;
+                                        height: 45px;
+                                        border-radius: 8px;
+                                        outline: none;
+                                        border: 2px solid rgba(0, 0, 0, 0.1);
+                                        display: block;
+                                        margin: 0;
+
+                                        &.error{
+                                            border-color: $Red_500;
+                                        }
+
+                                        &:focus{
+                                            border-color: $Purple_600;
+                                        }
+                                        &::placeholder{
+                                            @include ubuntu(400, 15px);
+                                            opacity: 0.8;
+                                            padding-left: 50px;
+                                        }
+                                    }
+                                }
+                            }
+                            .button_container{
+                                width: 95%;
+                                display: flex;
+                                justify-content: end;
+                                align-items: end;
+
+                                button{
+                                    @include ubuntu(500, 22px);
+                                    outline: none;
+                                    border: none;
+                                    background-color: $Blue_950;
+                                    border-radius: 8px;
+                                    padding: 15px;
+                                    text-align: center;
+                                    color: white;
+                                    cursor: pointer;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 767px){
+    html{
+        body{
+            #root{
+                .content{
+                    .form_content{
+                        .form-container{
+                            .your_info_content{
+                                display: block;
+                                flex-direction: column;
+                                justify-content: start; 
+                                height: auto;
+                                padding: 20px;
+
+                                .presentation{
+                                    width: 100%;
+                                    text-align: start;
+
+                                    .title{
+                                        @include ubuntu(700, 3vh);
+                                        color: $Blue_950;
+                                        margin: 0;
+                                        margin-bottom: 10px;
+                                    }
+                                    .description{
+                                        @include ubuntu(500, 2vh);
+                                        opacity: 0.4;
+                                        margin: 0;
+                                        margin-bottom: 10px;
+
+                                    }
+                                }
+                                form{
+                                    display: block;
+
+                                    .form_input{
+                                        margin-bottom: 10px;
+                                        
+                                        .inputInfo_group{
+                                            width: 100%;
+                                            margin-bottom: 5px;
+                                            display: flex;
+                                            justify-content: space-between;
+
+                                            .input_title{
+                                                @include ubuntu(400, 2vh);
+                                                color: $Blue_950;
+                                            }
+                                            .input_error{
+                                                @include ubuntu(500, 2vh);
+                                                color: $Red_500;
+                                            }
+                                        }
+                                        .input{
+                                            width: 100%;
+                                            height: 35px;
+                                            border-radius: 8px;
+                                            outline: none;
+                                            border: 2px solid rgba(0, 0, 0, 0.1);
+                                            display: block;
+                                            margin: 0;
+
+                                            &.error{
+                                                border-color: $Red_500;
+                                            }
+
+                                            &:focus{
+                                                border-color: $Purple_600;
+                                            }
+                                            &::placeholder{
+                                                @include ubuntu(400, 15px);
+                                                opacity: 0.8;
+                                                padding-left: 50px;
+                                            }
+                                        }
+                                    }
+                                }
+                                .button_container{
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

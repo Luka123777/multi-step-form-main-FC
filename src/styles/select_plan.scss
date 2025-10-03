@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+@mixin ubuntu($weight: 400, $fontSize: 15px) {
+  font-family: "Ubuntu", sans-serif;
+  font-weight: $weight;
+  font-style: normal;
+  font-size: $fontSize;
+}
+
+$Blue_950: hsl(213, 96%, 18%);
+$Purple_600: hsl(243, 100%, 62%);
+$Blue_300: hsl(228, 100%, 84%);
+$Blue_200: hsl(206, 94%, 87%);
+$Red_500: hsl(354, 84%, 57%);
+
+$Grey_500: hsl(231, 11%, 63%);
+$Purple_200: hsl(229, 24%, 87%);
+$Blue_100: hsl(218, 100%, 97%);
+$Blue_50: hsl(231, 100%, 99%);
+
+html{
+    body{
+        #root{
+            .content{
+                .form_content{
+                    .form-container{
+                        .Select_plan_content{
+                            display: flex;
+                            flex-direction: column;
+                            justify-content: space-between; 
+                            height: 580px;
+                            padding: 40px;
+
+
+                            .presentation{
+                                width: 95%;
+                                h1{
+                                    @include ubuntu(700, 40px );
+                                    color: $Blue_950;
+                                    margin: 0
+                                }
+                                .presentation_text{
+                                    @include ubuntu(500, 18px );
+                                    opacity: 0.4;
+                                }
+                            }
+
+                            form{
+                                width: 95%;
+
+                                .choisesPlan_container{
+                                    display: flex;
+                                    justify-content: space-between;
+                                    gap: 12px;
+
+                                    .radio-label{
+                                        display: flex;
+                                        flex-direction: column;
+                                        width: 100%;
+                                        height: auto;
+                                        border-radius: 10px;
+                                        cursor: pointer;
+                                        justify-content: space-between;
+
+                                        input{
+                                            display: none;
+                                        }  
+                                        &.inactive{
+                                            border: 2px solid rgba(0, 0, 0, 0.15);
+                                            transition: border 0.25s linear;
+                                        }
+                                        &.active{
+                                            border: 2px solid $Blue_950;
+                                            transition: border 0.25s linear;
+                                            cursor: default;
+                                            background-color: hsl(243, 100%, 62%,0.05);
+                                        }
+
+                                        img{
+                                            height: 50px;
+                                            width: 50px;
+                                            padding: 20px;
+                                            margin-bottom: 35px;
+                                        }
+
+                                        .Plan-text_content{
+                                            display: flex;
+                                            flex-direction: column;
+                                            padding-left: 20px;
+                                            gap: 5px;
+                                            padding-bottom: 20px;
+
+                                            .title{
+                                                @include ubuntu(700, 2vh );
+                                                color: $Blue_950;
+                                            }
+                                            .prices{
+                                                @include ubuntu(400, 15px );
+                                                opacity: 0.4;
+                                            }
+                                            .free_months{
+                                                @include ubuntu(400, 15px );
+                                                color: $Blue_950;
+                                            }
+                                        }
+                                    }
+                                }
+                                .time_choise_container{
+                                    display: flex;
+                                    justify-content: center;
+                                    background-color: hsl(243, 100%, 62%, 0.05);
+                                    margin-top:25px;
+
+                                    .text_group{
+                                        display: flex;
+                                        align-items: center;
+                                        gap: 20px;
+
+                                        .time_select{
+                                            @include ubuntu(500, 20px);
+                                            color: rgba(0, 0, 0, 0.5);
+                                            transition: color 0.2s ease;
+
+                                            &.active{
+                                                color: $Blue_950;
+                                                transition: color 0.2s ease;
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+
+                            .buttons{
+                                width: 95%;
+                                display: flex;
+                                justify-content: space-between; 
+
+                                .button_outline{
+                                    outline: none;
+                                    border: none;
+                                    background:none;
+                                    @include ubuntu(500, 22px);
+                                    color: rgba(0, 0, 0, 0.5);
+                                    cursor: pointer;
+                                }
+                                .button{
+                                    @include ubuntu(500, 22px);
+                                    outline: none;
+                                    border: none;
+                                    background-color: $Blue_950;
+                                    border-radius: 8px;
+                                    padding: 15px;
+                                    text-align: center;
+                                    color: white;
+                                    cursor: pointer;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+@media (max-width: 767px){
+    html{
+        body{
+            #root{
+                .content{
+                    .form_content{
+                        .form-container{
+                            .Select_plan_content{
+                                display: block;
+                                height: 100%;
+                                padding: 20px;
+
+                                .presentation{
+                                    width: 100%;
+                                    text-align: start;
+
+                                    h1{
+                                        @include ubuntu(700, 3vh );
+                                        color: $Blue_950;
+                                        margin: 0;
+                                        margin-bottom: 10px;
+                                    }
+                                    .presentation_text{
+                                        @include ubuntu(500, 2vh );
+                                        opacity: 0.4;
+                                        margin: 0;
+                                        margin-bottom: 10px;
+                                    }
+                                }
+
+                                form{
+                                    width: 100%;
+
+                                    .choisesPlan_container{
+                                        display: flex;
+                                        flex-direction: column;
+                                        justify-content: space-between;
+                                        gap: 12px;
+
+                                        .radio-label{
+                                            display: flex;
+                                            flex-direction: row;
+                                            width: 100%;
+                                            height: auto;
+                                            border-radius: 10px;
+                                            cursor: pointer;
+                                            justify-content: start;
+                                            text-align: center;
+
+                                            input{
+                                                display: none;
+                                            }  
+                                            &.inactive{
+                                                border: 2px solid rgba(0, 0, 0, 0.15);
+                                                transition: border 0.25s linear;
+                                            }
+                                            &.active{
+                                                border: 2px solid $Blue_950;
+                                                transition: border 0.25s linear;
+                                                cursor: default;
+                                                background-color: hsl(243, 100%, 62%,0.05);
+                                            }
+
+                                            img{
+                                                height: 50px;
+                                                width: 50px;
+                                                padding: 10px;
+                                                margin-bottom: 0px;
+                                            }
+
+                                            .Plan-text_content{
+                                                display: flex;
+                                                text-align: start;
+                                                justify-content: center;
+                                                flex-direction: column;
+                                                padding-left: 5px;
+                                                gap: 5px;
+                                                padding-bottom: 0px;
+
+                                                .title{
+                                                    @include ubuntu(700, 2vh );
+                                                    color: $Blue_950;
+                                                }
+                                                .prices{
+                                                    @include ubuntu(400, 15px );
+                                                    opacity: 0.4;
+                                                    text-align: start;
+                                                }
+                                                .free_months{
+                                                    @include ubuntu(400, 15px );
+                                                    color: $Blue_950;
+                                                }
+                                            }
+                                        }
+                                    }
+                                    .time_choise_container{
+                                        display: flex;
+                                        justify-content: center;
+                                        background-color: hsl(243, 100%, 62%, 0.05);
+                                        padding: 10px;
+                                        margin-top: 20px;
+                                        margin-bottom: 20px;
+
+                                        .text_group{
+                                            display: flex;
+                                            align-items: center;
+                                            gap: 20px;
+
+                                            .time_select{
+                                                @include ubuntu(500, 2vh);
+                                                color: rgba(0, 0, 0, 0.5);
+                                                transition: color 0.2s ease;
+
+                                                &.active{
+                                                    color: $Blue_950;
+                                                    transition: color 0.2s ease;
+                                                }
+                                            }
+                                        }
+                                    }
+                                }
+
+                                .buttons{
+                                    display: none;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

@@ -1,0 +1,264 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+@mixin ubuntu($weight: 400, $fontSize: 15px) {
+  font-family: "Ubuntu", sans-serif;
+  font-weight: $weight;
+  font-style: normal;
+  font-size: $fontSize;
+}
+
+$Blue_950: hsl(213, 96%, 18%);
+$Purple_600: hsl(243, 100%, 62%);
+$Blue_300: hsl(228, 100%, 84%);
+$Blue_200: hsl(206, 94%, 87%);
+$Red_500: hsl(354, 84%, 57%);
+
+$Grey_500: hsl(231, 11%, 63%);
+$Purple_200: hsl(229, 24%, 87%);
+$Blue_100: hsl(218, 100%, 97%);
+$Blue_50: hsl(231, 100%, 99%);
+
+.my_title{
+    @include ubuntu(700, 30px );
+}
+.my_popup{
+    @include ubuntu(400, 18px );
+}
+
+html{
+    body{
+        #root{
+            .content{
+                .form-container{
+                    .summary_content{
+                        display: flex;
+                        flex-direction: column;
+                        justify-content: space-between; 
+                        height: 580px;
+                        padding: 40px;
+
+                        .presentation{
+                            width: 95%;
+                            .title{
+                                @include ubuntu(700, 40px );
+                                color: $Blue_950;
+                                margin: 0
+                            }
+                            .description{
+                                @include ubuntu(500, 18px );
+                                opacity: 0.4;
+                            }
+                        }
+                        form{
+                            display: flex;
+                            flex-direction: column;
+                            gap: 20px;
+                            width: 95%;
+
+                            .summary_container{
+                                background-color: $Blue_100;
+                                display: flex;
+                                flex-direction: column;
+                                gap: 20px;
+                                border-radius: 8px;
+                                padding: 20px;
+
+                                .special_group{
+                                    display: flex;
+                                    justify-content: space-between;
+                                    border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+                                    padding-bottom: 20px;
+                                    align-items: center;
+
+                                    .plan-group{
+                                        display: flex;
+                                        flex-direction: column;
+
+                                        .plan{
+                                            @include ubuntu(500, 20px );
+                                            color: $Blue_950;
+                                        }
+                                        a{
+                                            @include ubuntu(400, 14px );
+                                            color: rgba(0, 0, 0, 0.5);
+                                        }
+                                    }
+                                    .plan_price{
+                                        @include ubuntu(700, 20px );
+                                        color: $Blue_950
+                                    }
+                                }
+                                .group{
+                                    display: flex;
+                                    justify-content: space-between;
+
+                                    .add-ons_name{
+                                        @include ubuntu(400, 14px );
+                                        color: rgba(0, 0, 0, 0.5);
+                                    }
+                                    .add-ons_price{
+                                        @include ubuntu(500, 14px );
+                                        color: $Blue_950
+                                    }
+                                }
+                            }
+                            .total_container{
+                                display: flex;
+                                justify-content: space-between;
+                                width: 94%;
+                                padding-left: 20px;
+
+                                .total_title{
+                                    @include ubuntu(400, 14px );
+                                    color: rgba(0, 0, 0, 0.5);
+                                }
+                                .total_price{
+                                    @include ubuntu(700, 20px );
+                                    color: $Purple_600
+                                }
+                            }
+                        }
+                        .buttons{
+                            width: 95%;
+                            display: flex;
+                            justify-content: space-between; 
+
+                            .button_outline{
+                                outline: none;
+                                border: none;
+                                background:none;
+                                @include ubuntu(500, 22px);
+                                color: rgba(0, 0, 0, 0.5);
+                                cursor: pointer;
+                            }
+                            .button{
+                                @include ubuntu(500, 22px);
+                                outline: none;
+                                border: none;
+                                background-color: $Purple_600;
+                                border-radius: 8px;
+                                padding: 15px;
+                                text-align: center;
+                                color: white;
+                                cursor: pointer;
+
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+
+
+@media (max-width: 767px){
+    html{
+        body{
+            #root{
+                .content{
+                    .form-container{
+                        .summary_content{
+                            display: block;
+                            height: 100%;
+                            padding: 20px;
+
+                            .presentation{
+                                width: 100%;
+                                text-align: start;
+
+                                .title{
+                                    @include ubuntu(700, 40px );
+                                    color: $Blue_950;
+                                    margin: 0;
+                                    margin-bottom: 10px;
+                                }
+                                .description{
+                                    @include ubuntu(500, 18px );
+                                    opacity: 0.4;
+                                    margin: 0;
+                                    margin-bottom: 20px;
+                                }
+                            }
+                            form{
+                                display: flex;
+                                flex-direction: column;
+                                gap: 20px;
+                                width: 100%;
+
+                                .summary_container{
+                                    background-color: $Blue_100;
+                                    display: flex;
+                                    flex-direction: column;
+                                    gap: 20px;
+                                    border-radius: 8px;
+                                    padding: 20px;
+
+                                    .special_group{
+                                        display: flex;
+                                        justify-content: space-between;
+                                        border-bottom: 1px solid rgba(0, 0, 0, 0.5);
+                                        padding-bottom: 20px;
+                                        align-items: center;
+
+                                        .plan-group{
+                                            display: flex;
+                                            flex-direction: column;
+                                            text-align: start;
+
+                                            .plan{
+                                                @include ubuntu(500, 2.5vh );
+                                                color: $Blue_950;
+                                            }
+                                            a{
+                                                @include ubuntu(400, 14px );
+                                                color: rgba(0, 0, 0, 0.5);
+                                            }
+                                        }
+                                        .plan_price{
+                                            @include ubuntu(700, 2.5vh );
+                                            color: $Blue_950
+                                        }
+                                    }
+                                    .group{
+                                        display: flex;
+                                        justify-content: space-between;
+
+                                        .add-ons_name{
+                                            @include ubuntu(400, 14px );
+                                            color: rgba(0, 0, 0, 0.5);
+                                        }
+                                        .add-ons_price{
+                                            @include ubuntu(500, 14px );
+                                            color: $Blue_950
+                                        }
+                                    }
+                                }
+                                .total_container{
+                                    display: flex;
+                                    justify-content: space-between;
+                                    width: 95%;
+                                    padding-left: 0px;
+                                    margin: 0 auto;
+
+                                    .total_title{
+                                        @include ubuntu(400, 14px );
+                                        color: rgba(0, 0, 0, 0.5);
+                                    }
+                                    .total_price{
+                                        @include ubuntu(700, 20px );
+                                        color: $Purple_600
+                                    }
+                                }
+                            }
+                            .buttons{
+                                display: none;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

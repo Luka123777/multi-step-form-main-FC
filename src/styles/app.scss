@@ -1,0 +1,281 @@
+@import url('https://fonts.googleapis.com/css2?family=Ubuntu:ital,wght@0,300;0,400;0,500;0,700;1,300;1,400;1,500;1,700&display=swap');
+
+@mixin ubuntu($weight: 400, $fontSize: 15px) {
+  font-family: "Ubuntu", sans-serif;
+  font-weight: $weight;
+  font-style: normal;
+  font-size: $fontSize;
+}
+
+$Blue_950: hsl(213, 96%, 18%);
+$Purple_600: hsl(243, 100%, 62%);
+$Blue_300: hsl(228, 100%, 84%);
+$Blue_200: hsl(206, 94%, 87%);
+$Red_500: hsl(354, 84%, 57%);
+
+$Grey_500: hsl(231, 11%, 63%);
+$Purple_200: hsl(229, 24%, 87%);
+$Blue_100: hsl(218, 100%, 97%);
+$Blue_50: hsl(231, 100%, 99%);
+
+html{
+    body{
+        background-color: hsl(218, 100%, 97%);
+        margin: 0;
+        padding: 0;
+
+        #root{
+            .content{
+                width: 100%;
+
+                .form_content{
+                    margin-top: 3%; 
+                    background-color: white;
+                    width: 70%;
+                    margin: 0 auto;
+                    margin-top: 50px;
+                    display: flex;
+                    border-radius: 12px;
+                    box-shadow: rgba(100, 100, 111, 0.2) 0px 7px 29px 0px;
+
+                    .menu-container{
+                        flex: 3;
+                        margin: 15px;
+                        border-radius: 8px;
+                        background-image: url(../assets/images/bg-sidebar-desktop.svg);
+                        background-repeat: no-repeat;
+                        background-size: cover;
+                        background-position: center;
+                        width: 100%;
+                        height: 620px;
+
+                        .menu_form_content{
+                            padding: 20px;
+                            display: flex;
+                            flex-direction: column;
+                            gap: 30px;
+
+                            article{
+                                display: flex;
+                                gap: 20px;
+                                flex-direction: row;
+                                align-items: center;
+                                
+                                .indexActive{
+                                    border: 1px solid white;
+                                    border-radius: 50%;
+                                    color: $Blue_950;
+                                    background-color: hsl(206, 94%, 87%);
+                                    width: 30px;
+                                    height: 30px;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    @include ubuntu(500, 15px);
+                                    transition: background-color 0.5s ease, color 0.5s ease;
+                                }
+                                .indexInactive{
+                                    border: 1px solid white;
+                                    border-radius: 50%;
+                                    color: white;
+                                    width: 30px;
+                                    height: 30px;
+                                    display: flex;
+                                    justify-content: center;
+                                    align-items: center;
+                                    @include ubuntu(500, 15px);
+                                }
+                                .link_container{
+                                    display: flex;
+                                    flex-direction: column;
+                                    text-decoration: none;
+                                    gap: 4px;
+
+                                    .step{
+                                        @include ubuntu(400, 12px);
+                                        margin: 0;
+                                        color: white;
+                                        opacity: 0.5
+                                        
+                                    }
+                                    .title{
+                                        @include ubuntu(500, 15px);
+                                        letter-spacing: 1px;
+                                        margin: 0;
+                                        color: white
+                                    }
+                                }
+                            }
+                        }
+                    }
+                    .form-container{
+                        flex: 7;
+                    }
+                }
+                .mobile_navigation{
+                    display: none;
+                }
+            }
+        }
+    }
+}
+
+@media (max-width: 767px){
+    html{
+        body{
+            #root{
+                .content{
+                    width: 100%;
+                    margin: 0 auto;
+
+                    .form_content{
+                        width: 95%;
+                        display: block;
+                        margin: 0 auto;
+
+                        .menu-container{
+                            margin: 0;
+                            border-radius: 0px;
+                            background-image: url(../assets/images/bg-sidebar-mobile.svg);
+                            background-repeat: no-repeat;
+                            background-size: cover;
+                            background-position: center;
+                            width: 105%;
+                            height: 20vh;
+                            margin-left: -2.5%;
+
+                            .menu_form_content{
+                                display: flex;
+                                flex-direction: row;
+                                padding: 30px;
+                                gap: 10%;
+                                align-items: center;
+                                justify-content: center;
+
+                                article{
+                                    display: flex;
+                                    
+                                    .indexActive{
+                                        border: 1px solid white;
+                                        border-radius: 50%;
+                                        color: $Blue_950;
+                                        background-color: hsl(206, 94%, 87%);
+                                        width: 30px;
+                                        height: 30px;
+                                        display: flex;
+                                        justify-content: center;
+                                        align-items: center;
+                                        @include ubuntu(500, 15px);
+                                        transition: background-color 0.5s ease, color 0.5s ease;
+                                    }
+                                    .indexInactive{
+                                        border: 1px solid white;
+                                        border-radius: 50%;
+                                        color: white;
+                                        width: 30px;
+                                        height: 30px;
+                                        display: flex;
+                                        justify-content: center;
+                                        align-items: center;
+                                        @include ubuntu(500, 15px);
+                                        cursor: pointer;
+                                    }
+                                    .link_container{
+                                        display: none;
+                                    }
+                                }
+                            }
+                        }
+                        .form-container{
+                            background-color: white;
+                            z-index: 5;
+                            margin-top: -60px !important;
+                            border-radius: 12px;
+                            width: 100%;
+                            height: 100%;
+                            margin: 0 auto ;
+                        }
+                    }
+                    .mobile_navigation{
+                        &.active{
+                            position: fixed;
+                            display: flex;
+                            background-color: white;
+                            bottom: 0;
+                            width: 100%;
+                            left: 0;
+                            padding: 20px;
+                            padding-bottom: 20px;
+                            
+                            .button_container{
+                                width: 90%;
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+
+                                .button{
+                                    @include ubuntu(400, 16px);
+                                    outline: none;
+                                    border: none;
+                                    background-color: $Blue_950;
+                                    border-radius: 4px;
+                                    padding: 15px;
+                                    text-align: center;
+                                    color: white;
+                                    cursor: pointer;
+                                } 
+                                 .button_outline{
+                                    outline: none;
+                                    border: none;
+                                    background:none;
+                                    @include ubuntu(500, 16px);
+                                    color: rgba(0, 0, 0, 0.5);
+                                    cursor: pointer;
+                                }
+                            }
+                        }
+                        &.inactive{
+                            display: none;
+                        }
+                    }
+                    .mobile_navigation_first{
+                        &.inactive{
+                            display: none;
+                        }
+
+                        &.active{
+                            position: fixed;
+                            display: flex;
+                            background-color: white;
+                            bottom: 0;
+                            width: 100%;
+                            left: 0;
+                            padding: 20px;
+                            padding-bottom: 20px;
+
+                            .button_container{
+                                width: 90%;
+                                display: flex;
+                                justify-content: space-between;
+                                align-items: center;
+
+                               .button{
+                                    @include ubuntu(400, 16px);
+                                    outline: none;
+                                    border: none;
+                                    background-color: $Blue_950;
+                                    border-radius: 4px;
+                                    padding: 15px;
+                                    text-align: center;
+                                    color: white;
+                                    cursor: pointer;
+                                    margin-left: auto;
+                                } 
+                            }
+                        }  
+                    }
+                }
+            }
+        }
+    }
+}

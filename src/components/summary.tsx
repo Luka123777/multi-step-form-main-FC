@@ -71,7 +71,16 @@ export function Summary({val, setsection}:Summary){
 
     ////confirm button logic
     const ConfirmButton = () =>{
-        if(((val.error_email && val.error_name && val.error_phone) === '') && (val.plan !== 0)){
+        let errorDetected:boolean = false;
+        
+        if((val.error_email === '') && (val.error_name === '') && (val.error_phone === '')){
+            console.log('Todo en orden' + errorDetected);
+        } else{
+            errorDetected = true;
+            console.log('there is an error: ' + errorDetected);
+        }
+
+        if((errorDetected !== true) && (val.plan !== 0)){
             setsection(5);
         }
         else{

@@ -110,9 +110,13 @@ html{
                     }
                     .form-container{
                         flex: 7;
+                        
                     }
                 }
                 .mobile_navigation{
+                    display: none;
+                }
+                .mobile_navigation_first{
                     display: none;
                 }
             }
